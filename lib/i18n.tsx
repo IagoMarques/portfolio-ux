@@ -1,0 +1,92 @@
+'use client';
+
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { site } from './site';
+
+export type Lang = 'en' | 'pt';
+const STORAGE_KEY = 'lang';
+
+// Textos da interface nos dois idiomas. Textos pessoais (hero, disponibilidade) vêm de lib/site.ts.
+export const dict = {
+  en: {
+    work: 'Work',
+    about: 'About',
+    featuredWork: 'Featured work',
+    getInTouch: 'Get in touch',
+    reachMe: 'Reach me at',
+    copied: 'COPIED',
+    copyEmail: 'Copy email address',
+    year: 'Year',
+    client: 'Client',
+    services: 'Services',
+    moreDetails: 'Looking for more details?',
+    readCase: 'Read case study',
+    nextProject: 'Next project',
+    letsCreate: "Let's create something special",
+    switchLang: 'Mudar para português',
+    available: site.available.en,
+  },
+  pt: {
+    work: 'Trabalhos',
+    about: 'Sobre',
+    featuredWork: 'Trabalhos em destaque',
+    getInTouch: 'Vamos conversar',
+    reachMe: 'Fale comigo em',
+    copied: 'COPIADO',
+    copyEmail: 'Copiar endereço de e-mail',
+    year: 'Ano',
+    client: 'Cliente',
+    services: 'Serviços',
+    moreDetails: 'Quer mais detalhes?',
+    readCase: 'Ler estudo de caso',
+    nextProject: 'Próximo projeto',
+    letsCreate: 'Vamos criar algo especial',
+    switchLang: 'Switch to English',
+    available: site.available.pt,
+  },
+} as const;
+
+export type DictKey = keyof (typeof dict)['en'];
+
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: DictKey) => string };
+const LangContext = createContext<Ctx>({ lang: 'en', setLang: () => {}, t: (k) => dict.en[k] });
+
+export function LangProvider({ children }: { children: React.ReactNode }) {
+  // Começa em inglês (igual ao HTML do servidor) e aplica a preferência salva depois de montar
+  const [lang, setLangState] = useState<Lang>('en');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'en' || saved === 'pt') setLangState(saved);
+    } catch {
+      /* storage indisponível */
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  }, [lang]);
+
+  const setLang = useCallback((l: Lang) => {
+    setLangState(l);
+    try {
+      localStorage.setItem(STORAGE_KEY, l);
+    } catch {
+      /* storage indisponível */
+    }
+  }, []);
+
+  const t = useCallback((k: DictKey) => dict[lang][k], [lang]);
+
+  return <LangContext.Provider value={{ lang, setLang, t }}>{children}</LangContext.Provider>;
+}
+
+export function useLang() {
+  return useContext(LangContext);
+}
+
+// Para usar texto traduzido dentro de Server Components: <T k="featuredWork" />
+export function T({ k }: { k: DictKey }) {
+  return <>{useLang().t(k)}</>;
+}
