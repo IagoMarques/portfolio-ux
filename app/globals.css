@@ -323,10 +323,37 @@ body { overflow-x: clip; }
 }
 
 @media (max-width: 760px) {
+  /* Topo: barra preta fixa colada no alto, para nada passar por baixo dos textos ao rolar */
+  .topbar {
+    top: 0;
+    padding: 12px 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
   .topbar-right .copy { display: none; }
   .topbar-inner { grid-template-columns: 1fr auto auto; column-gap: 8px; }
-  .topbar-name { font-size: 16px; }
-  .topbar-nav { gap: 8px; }
+  .topbar-name { font-size: 14px; line-height: 18px; white-space: nowrap; }
+  .topbar-nav { gap: 6px; }
+  .topbar .pill { padding: 6px 12px; font-size: 13px; line-height: 16px; }
+  .lang-toggle { gap: 4px; }
+
+  /* Hero: ocupa a tela inteira; título no alto, terreno na parte de baixo, legendas no pé */
+  .hero {
+    --title-top: 96px;
+    height: max(560px, 100svh);
+  }
+  .hero-canvas {
+    top: 30%;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    transform: none;
+  }
+  .hero-fade { left: 0; right: 0; height: 160px; }
+  .hero-meta { top: auto; bottom: 24px; font-size: 13px; }
+
+  .work-title { margin-bottom: -40px; }
   .bottom-row { grid-template-columns: minmax(0, 1fr); gap: 16px; text-align: center; margin-top: 96px; }
   .socials { justify-content: center; }
   .bottom-center, .bottom-right { text-align: center; }

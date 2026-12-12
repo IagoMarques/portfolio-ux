@@ -97,12 +97,15 @@ export default function Hero({ accent }: Props) {
       scene.fog = new THREE.Fog(0x000000, 55, 175);
       // FOV vertical fixo: em telas mais largas o enquadramento central não muda, só aparece mais terreno nas laterais
       const camera = new THREE.PerspectiveCamera(30, 1462 / 822, 0.1, 400);
+      // Celular: canvas em retrato; um FOV maior mostra mais relevo sem a grade virar ruído
+      const mobileQuery = window.matchMedia('(max-width: 760px)');
       const resize = () => {
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
+        camera.fov = mobileQuery.matches ? 40 : 30;
         camera.updateProjectionMatrix();
       };
       resize();
@@ -110,6 +113,9 @@ export default function Hero({ accent }: Props) {
       ro.observe(canvas);
       const camBase = new THREE.Vector3(0, 20, 30);
       const look = new THREE.Vector3(0, 0, -30);
+      // Celular: câmera mais baixa e mais perto, para as cristas encherem o retrato
+      const camMobile = new THREE.Vector3(0, 26, 24);
+      const lookMobile = new THREE.Vector3(0, 0, -40);
       camera.position.copy(camBase);
       camera.lookAt(look);
 
@@ -206,18 +212,24 @@ export default function Hero({ accent }: Props) {
         const u = section.clientWidth / 1440;
         // Scroll parallax: o título desce na metade da velocidade, o terreno sobe e passa por cima dele
         const scrolled = Math.min(section.offsetHeight, Math.max(0, -r.top));
-        title.style.transform = `translate3d(0, ${(scrolled * 0.5).toFixed(1)}px, 0)`;
+        const mobile = mobileQuery.matches;
+        title.style.transform = `translate3d(0, ${(scrolled * (mobile ? 0.35 : 0.5)).toFixed(1)}px, 0)`;
         // O título vai se apagando com o scroll e some por completo em ~45% da altura do hero
         const fade = Math.min(1, scrolled / (section.offsetHeight * 0.45));
         title.style.opacity = (1 - fade).toFixed(3);
-        canvas.style.transform = `translate3d(0, ${(300 * u - scrolled * 0.4).toFixed(1)}px, 0)`;
+        // No celular o terreno já começa embaixo do título e sobe mais devagar (não briga com o dedo)
+        canvas.style.transform = mobile
+          ? `translate3d(0, ${(-scrolled * 0.3).toFixed(1)}px, 0)`
+          : `translate3d(0, ${(300 * u - scrolled * 0.4).toFixed(1)}px, 0)`;
 
         if (r.bottom > 0 && r.top < window.innerHeight) {
           const t = (still ? 0 : (performance.now() - t0) / 1000) + scrolled * 0.006;
           update(t, scrolled);
-          camera.position.x += (camBase.x + target.x * 3 - camera.position.x) * 0.04;
-          camera.position.y += (camBase.y - target.y * 1.2 - camera.position.y) * 0.04;
-          camera.lookAt(look);
+          const base = mobile ? camMobile : camBase;
+          camera.position.x += (base.x + target.x * 3 - camera.position.x) * 0.04;
+          camera.position.y += (base.y - target.y * 1.2 - camera.position.y) * 0.04;
+          camera.position.z = base.z;
+          camera.lookAt(mobile ? lookMobile : look);
           renderer.render(scene, camera);
         }
         raf = requestAnimationFrame(frame);
