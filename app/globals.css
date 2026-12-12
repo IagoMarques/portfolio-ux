@@ -327,10 +327,10 @@ body { overflow-x: clip; }
   .topbar {
     top: 0;
     padding: 12px 0;
-    background: rgba(0, 0, 0, 0.82);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    /* fundo sólido: desfoque sobre o canvas WebGL pesa muito no iPhone durante a rolagem */
+    background: rgba(0, 0, 0, 0.92);
   }
+  .topbar .pill { backdrop-filter: none; -webkit-backdrop-filter: none; background: transparent; }
   .topbar-right .copy { display: none; }
   .topbar-inner { grid-template-columns: 1fr auto auto; column-gap: 8px; }
   .topbar-name { font-size: 14px; line-height: 18px; white-space: nowrap; }

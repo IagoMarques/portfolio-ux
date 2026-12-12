@@ -85,13 +85,19 @@ export default function Hero({ accent }: Props) {
       const title = titleRef.current;
       if (disposed || !canvas || !section || !title) return;
 
+      // Celular: malha ~7x mais leve, sem antialias e com menos pixels. Recalcular a malha cheia a cada
+      // quadro travava a rolagem no iPhone.
+      const lite = window.matchMedia('(max-width: 760px)').matches;
+      const gSX = lite ? 120 : SX;
+      const gNX = lite ? 48 : NX;
+      const gNZ = lite ? 18 : NZ;
       let renderer: import('three').WebGLRenderer;
       try {
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: !lite, alpha: true, powerPreference: 'high-performance' });
       } catch {
         return; // sem WebGL: o título continua visível, o hero fica só tipográfico
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2));
       renderer.setClearColor(0x000000, 0);
       const scene = new THREE.Scene();
       scene.fog = new THREE.Fog(0x000000, 55, 175);
@@ -120,17 +126,17 @@ export default function Hero({ accent }: Props) {
       camera.lookAt(look);
 
       const xs: number[] = [];
-      for (let i = 0; i <= NX; i++) xs.push(-SX / 2 + (SX * i) / NX);
+      for (let i = 0; i <= gNX; i++) xs.push(-gSX / 2 + (gSX * i) / gNX);
       const disposables: { dispose: () => void }[] = [];
 
       const layers = LAYERS.map((L, li) => {
         const group = new THREE.Group();
         scene.add(group);
         const zs: number[] = [];
-        for (let j = 0; j <= NZ; j++) zs.push(L.front - (L.depth * j) / NZ);
+        for (let j = 0; j <= gNZ; j++) zs.push(L.front - (L.depth * j) / gNZ);
 
         // Superfície preta: esconde o título e as camadas de trás
-        const solidGeo = new THREE.PlaneGeometry(SX, L.depth, NX, NZ);
+        const solidGeo = new THREE.PlaneGeometry(gSX, L.depth, gNX, gNZ);
         solidGeo.rotateX(-Math.PI / 2);
         solidGeo.translate(0, 0, L.front - L.depth / 2);
         const solidMat = new THREE.MeshBasicMaterial({
@@ -141,7 +147,7 @@ export default function Hero({ accent }: Props) {
         group.add(solid);
 
         // Wireframe só com linhas de grade (sem diagonais)
-        const segCount = (NZ + 1) * NX + (NX + 1) * NZ;
+        const segCount = (gNZ + 1) * gNX + (gNX + 1) * gNZ;
         const linePos = new Float32Array(segCount * 6);
         const lineGeo = new THREE.BufferGeometry();
         lineGeo.setAttribute('position', new THREE.BufferAttribute(linePos, 3));
@@ -162,13 +168,13 @@ export default function Hero({ accent }: Props) {
 
         disposables.push(solidGeo, lineGeo, stGeo, tipGeo, solidMat, lineMat, stMat, tipMat);
 
-        const hs = new Float32Array((NX + 1) * (NZ + 1));
+        const hs = new Float32Array((gNX + 1) * (gNZ + 1));
         const sp = solidGeo.attributes.position as import('three').BufferAttribute;
         const update = (t: number, scrolled: number) => {
           group.position.y = scrolled * L.lift;
-          for (let j = 0; j <= NZ; j++)
-            for (let i = 0; i <= NX; i++) {
-              const idx = j * (NX + 1) + i;
+          for (let j = 0; j <= gNZ; j++)
+            for (let i = 0; i <= gNX; i++) {
+              const idx = j * (gNX + 1) + i;
               const h = height(xs[i], zs[j], t, L);
               hs[idx] = h;
               sp.setY(idx, h);
@@ -177,11 +183,11 @@ export default function Hero({ accent }: Props) {
           let p = 0;
           const put = (i: number, j: number) => {
             linePos[p++] = xs[i];
-            linePos[p++] = hs[j * (NX + 1) + i];
+            linePos[p++] = hs[j * (gNX + 1) + i];
             linePos[p++] = zs[j];
           };
-          for (let j = 0; j <= NZ; j++) for (let i = 0; i < NX; i++) { put(i, j); put(i + 1, j); }
-          for (let i = 0; i <= NX; i++) for (let j = 0; j < NZ; j++) { put(i, j); put(i, j + 1); }
+          for (let j = 0; j <= gNZ; j++) for (let i = 0; i < gNX; i++) { put(i, j); put(i + 1, j); }
+          for (let i = 0; i <= gNX; i++) for (let j = 0; j < gNZ; j++) { put(i, j); put(i, j + 1); }
           lineGeo.attributes.position.needsUpdate = true;
           L.stations.forEach(([x, z], n) => {
             const g = height(x, z, t, L);
