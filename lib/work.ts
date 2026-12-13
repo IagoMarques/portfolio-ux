@@ -27,6 +27,7 @@ export type ProjectMeta = {
   metrics?: { value: string; label: Bi }[]; // fatos de escala conferíveis nas telas
   note?: Bi; // nota de sigilo própria do case
   process?: MapItem[]; // "Como funciona": as etapas do caminho do dado
+  extras?: MapItem[]; // "Também neste projeto": frentes de trabalho complementares, uma linha cada
   blocks?: CaseBlock[]; // cada bloco: ganho, como o design resolveu, tela, resultado
   tags?: Bi[]; // escopo e restrições em etiquetas (plataformas, idiomas, norma)
   domain: Bi;

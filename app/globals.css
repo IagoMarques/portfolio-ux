@@ -406,6 +406,14 @@ body { overflow-x: clip; }
   .cb-result { flex-direction: column; gap: 8px; }
 }
 
+/* Também neste projeto: frentes complementares, uma linha cada */
+.cx { padding: 160px var(--m) 0; }
+.cx ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; }
+.cx li { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #333; padding: 20px 0; }
+.cx-title { font-size: 18px; line-height: 24px; font-weight: 500; }
+.cx-detail { font-size: 15px; line-height: 22px; font-weight: 400; color: var(--muted); }
+@media (max-width: 900px) { .cx { padding-top: 104px; } }
+
 /* Etiquetas de escopo no cabeçalho do case */
 .case-tags { list-style: none; margin: -8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .case-tags li { border: 1px solid #3a3a3a; border-radius: 999px; padding: 6px 12px; font-size: 13px; line-height: 16px; color: var(--muted); }
