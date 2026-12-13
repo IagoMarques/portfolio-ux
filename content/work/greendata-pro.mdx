@@ -5,10 +5,10 @@ title: Monitoramento Ambiental
 summary: "Uma plataforma para o ciclo inteiro do monitoramento ambiental: do projeto e da coleta em campo ao laboratório, à conformidade legal e aos relatórios."
 role: "Product Designer, designer único do produto"
 team: "Em contato direto com a diretoria e com um especialista técnico com mais de 20 anos no setor"
-timeline: "Desde 2023 [confirmar 2023 ou 2024]"
+timeline: "2024 até hoje"
 domain: "Monitoramento ambiental e dados regulatórios"
 client: "Empresa brasileira de tecnologia ambiental"
-year: "[a confirmar]"
+year: "2024"
 color: "#67FF54"
 initial: M
 order: 1
@@ -20,7 +20,7 @@ outcomes:
   - title: "O cliente configura sem consultoria"
     label: "Formulários, modelos de relatório, legislações e regras de coleta são montados pela própria empresa, sem que o sistema perca a consistência."
   - title: "Cada perfil tem o seu fluxo"
-    label: "O escritório planeja e acompanha ao vivo. O técnico trabalha offline no celular ou no tablet, com a própria agenda. O laboratório recebe, analisa e valida."
+    label: "O escritório planeja e acompanha ao vivo. O técnico trabalha offline no celular ou no tablet, com a própria agenda. O laboratório recebe, confere, analisa e valida. Tudo em português, inglês e espanhol."
 systemMap:
   flow:
     - title: Projetos
@@ -43,20 +43,21 @@ systemMap:
     - title: Cadastros normativos
       detail: "Legislações, parâmetros, unidades e materiais"
     - title: Importação de dados
+      detail: "Validação linha a linha antes de entrar no sistema"
     - title: Permissões
-      detail: "Usuários, perfis, terceirizados, licença e log"
+      detail: "Usuários, perfis por módulo e terceirizados"
   caption: "Mapa do sistema: os módulos ligados pelo mesmo dado, sobre uma base comum."
 decisions:
   - title: "Um registro só, conferido em cada passagem"
-    chose: "Um único registro que atravessa o ciclo inteiro, com status próprio em cada etapa: planejado, em coleta, enviado, recebido, analisado, validado."
+    chose: "Um único registro que atravessa o ciclo inteiro, com status próprio em cada etapa: solicitado, em coleta, aguardando finalização, recebido, analisado, validado."
     rejected: "Módulos independentes que trocam dados por importação e exportação, como as planilhas faziam."
-    why: "O erro entra na cópia. Com um registro só, cada etapa confere a anterior: o laboratório confere frasco por frasco o que o campo enviou, e a conformidade confere o resultado contra a lei vinculada ao projeto."
+    why: "O erro entra na cópia. Com um registro só, cada etapa confere a anterior: o escritório valida os pontos criados em campo, o laboratório confere frasco por frasco o que chegou, e a conformidade confere o resultado contra a lei vinculada ao projeto."
   - title: "O cliente configura, a norma trava"
-    chose: "Construtores (de formulários, de relatórios, de planejamento) montados sobre uma base fixa. Essa base é um catálogo de unidades fechado e mantido centralmente, mais uma biblioteca de campos organizada por matriz e tema."
-    rejected: "Unidades e campos livres, criados do zero por cada cliente."
-    why: "As unidades são definidas por norma (CONAMA, CETESB, ABNT), não por preferência. Um campo vindo da biblioteca já traz o tipo e a unidade. Assim, o que o cliente cria continua comparável com a legislação, e o sistema avisa quando uma unidade não bate em vez de dar um falso \"conforme\"."
+    chose: "Construtores (de formulários, de relatórios, de planejamento) montados sobre uma base comum. Essa base é um cadastro único de unidades, definido na implantação de cada empresa a partir da norma, mais uma biblioteca de campos organizada por matriz e tema. Todo campo, parâmetro e legislação aponta para esse mesmo cadastro."
+    rejected: "Unidade digitada livremente em cada campo ou formulário."
+    why: "As unidades são definidas por norma (CONAMA, CETESB, ABNT), não por preferência. Um campo vindo da biblioteca já traz o tipo e a unidade do cadastro. Assim, o que o cliente cria continua comparável com a legislação, e o sistema avisa quando uma unidade não bate em vez de dar um falso \"conforme\"."
   - title: "A regra nasce no escritório, o campo executa"
-    chose: "Fluxos separados por perfil. O analista decide no planejamento o que é obrigatório, por exemplo o teste de estabilização do poço com a tolerância de cada parâmetro. O app de campo aplica essa regra e só deixa enviar quando tudo está completo."
+    chose: "Fluxos separados por perfil. O analista decide no planejamento o que é obrigatório, por exemplo o teste de estabilização do poço com a tolerância de cada parâmetro. O app de campo aplica essa regra, pede a confirmação da calibração antes de começar e só deixa finalizar quando tudo está completo."
     rejected: "Uma interface única para todos e o julgamento feito em campo."
     why: "Quem tem o contexto da norma e o histórico do ponto é o analista. O técnico precisa de um critério objetivo, de uma agenda própria e de um app que funcione sem sinal, não de uma planilha feita para quem planeja."
 images:
