@@ -277,7 +277,11 @@ body { overflow-x: clip; }
 .case-head {
   padding: max(140px, calc(206 * var(--u))) var(--m) 0;
   padding-right: calc(var(--m) + 35 * var(--u));
+  row-gap: 48px;
 }
+/* título na largura toda: nomes pela função podem ser longos (ex.: MONITORAMENTO) */
+.case-head .case-title { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.case-head .case-intro { grid-column: 2; }
 .case-title, .case-h2, .case-lets {
   margin: 0;
   font-weight: 500;
@@ -353,6 +357,34 @@ body { overflow-x: clip; }
 .card-outcome strong { color: var(--fg); font-weight: 500; }
 .card-large .card-outcome { font-size: 16px; line-height: 22px; }
 
+
+/* Mapa do sistema (imagem principal do case) */
+.sysmap { padding: 120px var(--m) 0; }
+.sysmap-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
+.sysmap-node {
+  position: relative; display: flex; flex-direction: column; gap: 8px;
+  padding: 20px 20px 24px; border: 1px solid #2e2e2e; border-radius: 16px; background: #0b0b0b; min-height: 156px;
+}
+/* seta para o próximo módulo, menos no fim de cada linha */
+.sysmap-node:not(:nth-child(4n)):not(:last-child)::after {
+  content: ''; position: absolute; top: 50%; right: -13px; width: 10px; height: 1px; background: #555;
+}
+.sysmap-index { font-size: 13px; line-height: 16px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.6); }
+.sysmap-title { font-size: 20px; line-height: 1.25; font-weight: 500; }
+.sysmap-detail { font-size: 14px; line-height: 20px; font-weight: 400; color: rgba(255, 255, 255, 0.6); }
+.sysmap-base {
+  list-style: none; margin: 16px 0 0; padding: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px;
+  border: 1px dashed #3a3a3a; border-radius: 16px; position: relative;
+}
+.sysmap-base::before {
+  content: attr(aria-label); grid-column: 1 / -1;
+  font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6);
+}
+.sysmap-base li { display: flex; flex-direction: column; gap: 4px; }
+.sysmap-base .sysmap-title { font-size: 16px; }
+.outcome-title { font-size: clamp(20px, calc(26 * var(--u)), 26px); line-height: 1.25; font-weight: 500; }
+.outcome-title + .outcome-label { font-size: 16px; line-height: 1.5; color: var(--muted); }
+
 /* ---------- Tablet e celular ---------- */
 @media (max-width: 900px) {
   .work { gap: 72px; }
@@ -368,6 +400,7 @@ body { overflow-x: clip; }
 
   .case-head, .case-story, .decision, .case-reflection { grid-template-columns: minmax(0, 1fr); }
   .case-head { row-gap: 32px; padding-right: var(--m); }
+  .case-head .case-intro { grid-column: 1; }
   .case-story > h2, .case-story > :not(h2), .case-reflection .case-label, .case-reflection > :not(.case-label) { grid-column: 1; }
   .case-story > h2 { margin-bottom: 16px; }
   .case-story > h2 ~ h2 + * { margin-top: 0; }
@@ -378,6 +411,11 @@ body { overflow-x: clip; }
   .decision { row-gap: 16px; padding: 32px 0; }
   .decision dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .case-media { padding-top: 72px; gap: 40px; }
+  .sysmap { padding-top: 72px; }
+  .sysmap-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sysmap-node { min-height: 0; padding: 16px; }
+  .sysmap-node::after { display: none; }
+  .sysmap-base { grid-template-columns: minmax(0, 1fr); }
   .case-next { padding-top: 120px; }
   .case-foot { padding-top: 120px; }
   .strip { --s: 0.6; }

@@ -5,6 +5,7 @@ import WorkCard from '@/components/WorkCard';
 import CopyEmail from '@/components/CopyEmail';
 import BottomRow from '@/components/BottomRow';
 import { L } from '@/components/L';
+import SystemMapView from '@/components/SystemMap';
 import { site } from '@/lib/site';
 import { en, getProject, getSlugs, type Bi } from '@/lib/work';
 import { T, type DictKey } from '@/lib/i18n';
@@ -32,7 +33,9 @@ export default async function CasePage({ params }: Params) {
   const { meta, content, next } = project;
 
   const images = meta.images?.length ? meta.images : [{}, {}, {}, {}];
-  const [lead, ...rest] = images;
+  // Com mapa do sistema, ele é a imagem principal e todas as imagens viram telas com legenda
+  const [lead, ...restAfterLead] = images;
+  const rest = meta.systemMap ? images : restAfterLead;
   const facts: [DictKey, Bi | undefined][] = [
     ['role', meta.role],
     ['team', meta.team],
@@ -75,6 +78,7 @@ export default async function CasePage({ params }: Params) {
                 ) : (
                   <span className="outcome-index">{pad(i + 1)}</span>
                 )}
+                {o.title && <span className="outcome-title"><L v={o.title} /></span>}
                 <span className="outcome-label"><L v={o.label} /></span>
               </li>
             ))}
@@ -82,7 +86,10 @@ export default async function CasePage({ params }: Params) {
         </section>
       ) : null}
 
-      {/* 3. Imagem principal */}
+      {/* 3. Imagem principal (ou o mapa do sistema) */}
+      {meta.systemMap ? (
+        <SystemMapView map={meta.systemMap} />
+      ) : (
       <figure className="case-figure case-lead">
         <Media
           src={lead.src}
@@ -94,6 +101,7 @@ export default async function CasePage({ params }: Params) {
         />
         {lead.caption && <figcaption><L v={lead.caption} /></figcaption>}
       </figure>
+      )}
 
       {/* 4. Contexto e Problema (texto do .mdx, com ## para cada seção) */}
       <section className="case-story" aria-label="Context">
@@ -130,7 +138,7 @@ export default async function CasePage({ params }: Params) {
               <Media
                 src={img.src}
                 alt={`${en(meta.title)} — ${en(img.caption) || `image ${i + 2}`}`}
-                label={`[Tela ${i + 2} · 1354 × 759]`}
+                label={`[Tela ${meta.systemMap ? i + 1 : i + 2} · 1354 × 759]`}
                 ratio="1354 / 759"
                 sizes="(max-width: 1440px) 100vw, 1354px"
               />

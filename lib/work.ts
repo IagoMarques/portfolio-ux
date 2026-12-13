@@ -7,7 +7,10 @@ import { En, Pt } from '@/components/LangText';
 // Texto bilíngue: uma string igual nos dois idiomas, ou { en, pt }
 export type Bi = string | { en: string; pt: string };
 
-export type Outcome = { value?: Bi; label: Bi };
+export type Outcome = { value?: Bi; title?: Bi; label: Bi };
+export type MapItem = { title: Bi; detail?: Bi };
+// Mapa do sistema: a sequência do dado (flow) e a base comum que todos usam (base)
+export type SystemMap = { flow: MapItem[]; base?: MapItem[]; caption?: Bi };
 export type Decision = { title: Bi; chose: Bi; rejected: Bi; why: Bi };
 export type CaseImage = { src?: string; caption?: Bi };
 
@@ -27,6 +30,7 @@ export type ProjectMeta = {
   cover?: string;
   outcomes?: Outcome[];
   decisions?: Decision[];
+  systemMap?: SystemMap; // quando existe, substitui a imagem principal
   images?: CaseImage[];
   reflection?: Bi;
   confidential?: boolean; // mostra o aviso de telas reconstruídas

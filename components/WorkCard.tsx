@@ -39,12 +39,18 @@ export default function WorkCard({ project, size, className = '' }: Props) {
           </span>
           {highlight && (
             <span className="card-outcome">
-              {highlight.value && (
+              {highlight.title ? (
+                <L v={highlight.title} />
+              ) : (
                 <>
-                  <strong><L v={highlight.value} /></strong>{' '}
+                  {highlight.value && (
+                    <>
+                      <strong><L v={highlight.value} /></strong>{' '}
+                    </>
+                  )}
+                  <L v={highlight.label} />
                 </>
               )}
-              <L v={highlight.label} />
             </span>
           )}
         </div>
