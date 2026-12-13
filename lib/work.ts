@@ -35,6 +35,7 @@ export type ProjectMeta = {
   images?: CaseImage[];
   reflection?: Bi;
   confidential?: boolean; // mostra o aviso de telas reconstruídas
+  draft?: boolean; // true = não aparece no site (nem na home, nem como página)
   pdf?: string;
   next?: string;
 };
@@ -57,15 +58,20 @@ async function readOne(slug: string) {
   return { meta: { ...frontmatter, slug } as ProjectMeta, content: content as ReactElement };
 }
 
-export async function getSlugs(): Promise<string[]> {
+async function allSlugs(): Promise<string[]> {
   const files = await fs.readdir(DIR);
   return files.filter((f) => f.endsWith('.mdx')).map((f) => f.replace(/\.mdx$/, ''));
 }
 
+// Só os cases publicados (sem draft: true)
+export async function getSlugs(): Promise<string[]> {
+  return (await getProjects()).map((p) => p.slug);
+}
+
 export async function getProjects(): Promise<ProjectMeta[]> {
-  const slugs = await getSlugs();
+  const slugs = await allSlugs();
   const all = await Promise.all(slugs.map(async (s) => (await readOne(s)).meta));
-  return all.sort((a, b) => a.order - b.order);
+  return all.filter((p) => !p.draft).sort((a, b) => a.order - b.order);
 }
 
 export async function getProject(slug: string) {
