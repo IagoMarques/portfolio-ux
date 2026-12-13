@@ -32,7 +32,7 @@ export const dict = {
     chose: 'Chose',
     rejected: 'Rejected',
     why: 'Why',
-    reflection: "What I'd do next",
+    reflection: 'Reflection',
     downloadPdf: 'Download case study (PDF)',
     confidential:
       'Client details are withheld. Screens are reconstructions with fictional data; the real files are available in an interview.',
@@ -63,7 +63,7 @@ export const dict = {
     chose: 'Escolhi',
     rejected: 'Descartei',
     why: 'Por quê',
-    reflection: 'O que eu faria a seguir',
+    reflection: 'Reflexão',
     downloadPdf: 'Baixar o case (PDF)',
     confidential:
       'Detalhes do cliente omitidos. As telas são reconstruções com dados fictícios; os arquivos reais podem ser mostrados numa entrevista.',
