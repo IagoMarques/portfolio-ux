@@ -1,24 +1,111 @@
 ---
 title: GreenData Pro
-discipline: Product Design
-year: "[ANO]"
+summary:
+  en: "A multi-tenant platform that takes environmental monitoring from field collection to regulatory reporting."
+  pt: "Uma plataforma multi-tenant que leva o monitoramento ambiental da coleta em campo ao relatório regulatório."
+domain:
+  en: Environmental monitoring SaaS
+  pt: SaaS de monitoramento ambiental
+role:
+  en: Sole product designer
+  pt: Product designer único
+team: "[EQUIPE]"
+timeline: "[PERÍODO]"
 client: GreenTech Solutions
-services: Product Design
+year: "[ANO]"
 color: "#67FF54"
 order: 1
+confidential: true
 cover: ""
-images: ["", "", "", ""]
-caseStudyUrl: ""
+outcomes:
+  - label:
+      en: "Field technicians see their own schedule in the app instead of searching for their name in a shared spreadsheet."
+      pt: "O técnico de campo vê a própria agenda no aplicativo, em vez de procurar o nome numa planilha compartilhada."
+  - label:
+      en: "Companies build their own forms, templates and saved defaults without hiring the vendor's consultancy."
+      pt: "A empresa monta os próprios formulários, modelos e padrões salvos sem contratar consultoria do fornecedor."
+  - label:
+      en: "Units of measurement follow regulation by default, with nothing per client to configure wrong."
+      pt: "As unidades de medida seguem a norma por padrão, sem nada por cliente para ser configurado errado."
+decisions:
+  - title:
+      en: "Close the catalog where the law decides"
+      pt: "Fechar o catálogo onde quem decide é a lei"
+    chose:
+      en: "A curated, closed catalog of units of measurement, maintained centrally."
+      pt: "Um catálogo de unidades de medida curado e fechado, mantido de forma central."
+    rejected:
+      en: "The initial proposal: a configurable unit registry that each client could edit."
+      pt: "A proposta inicial: um cadastro de unidades configurável, editável por cada cliente."
+    why:
+      en: "In Brazilian environmental monitoring, units are defined by regulation (CONAMA, CETESB, ABNT), not by preference. Letting each client edit them only creates ways to diverge from the legal definition."
+      pt: "No monitoramento ambiental brasileiro, as unidades são definidas por norma (CONAMA, CETESB, ABNT), não por preferência. Deixar cada cliente editá-las só cria jeitos de fugir da definição legal."
+  - title:
+      en: "Open configuration where the business varies"
+      pt: "Abrir a configuração onde cada empresa é diferente"
+    chose:
+      en: "Self-service templates, custom forms and saved defaults that each company sets up on its own."
+      pt: "Modelos, formulários personalizados e padrões salvos que cada empresa configura sozinha."
+    rejected:
+      en: "Configuration that depends on the vendor's consultancy, the norm among legacy tools in this category."
+      pt: "Configuração dependente da consultoria do fornecedor, o padrão das ferramentas legadas da categoria."
+    why:
+      en: "The most specialized people were spending their time on rework: copying data from paper and files into Excel. Every setup that needs a consultant is more of the same."
+      pt: "As pessoas mais especializadas gastavam o tempo em retrabalho: copiando dados do papel e de arquivos para o Excel. Toda configuração que exige consultor é mais do mesmo."
+  - title:
+      en: "One surface per role"
+      pt: "Uma tela para cada papel"
+    chose:
+      en: "Views built for each kind of user, including a field app where technicians see their own calendar."
+      pt: "Telas pensadas para cada tipo de usuário, incluindo um aplicativo de campo em que o técnico vê a própria agenda."
+    rejected:
+      en: "One shared interface for everyone, which is how the shared spreadsheet already worked."
+      pt: "Uma interface única para todos, que é como a planilha compartilhada já funcionava."
+    why:
+      en: "A technician only needs to know where to go and when. Making them search a spreadsheet built for planners is where mistakes start."
+      pt: "O técnico só precisa saber onde ir e quando. Fazer ele procurar numa planilha feita para quem planeja é onde os erros começam."
+images:
+  - caption:
+      en: "[Overview, reconstructed with fictional data.]"
+      pt: "[Visão geral, reconstruída com dados fictícios.]"
+  - caption:
+      en: "[Before and after: the shared spreadsheet next to the technician's calendar in the field app. Decision 03.]"
+      pt: "[Antes e depois: a planilha compartilhada ao lado da agenda do técnico no aplicativo de campo. Decisão 03.]"
+  - caption:
+      en: "[Form and template builder. Decision 02.]"
+      pt: "[Montador de formulários e modelos. Decisão 02.]"
+  - caption:
+      en: "[Unit catalog. Decision 01.]"
+      pt: "[Catálogo de unidades. Decisão 01.]"
+reflection:
+  en: "[WHAT YOU WOULD DO NEXT.]"
+  pt: "[O QUE VOCÊ FARIA A SEGUIR.]"
 ---
 
 <En>
 
-GreenData Pro is a multi-tenant environmental monitoring platform: offline field collection, a regulatory chain of custody, and a curated unit registry built around Brazilian rules like CONAMA and CETESB. [THE PROBLEM, IN ONE SENTENCE.] I'm the sole designer, from product architecture to the screens. [RESULT — ONE MEASURABLE OUTCOME.]
+## Context
+
+Environmental consulting companies monitor environmental data for their clients under Brazilian regulation. Specialists plan the work and consolidate the results, field technicians collect the data on site, and everything has to stay traceable all the way to the regulator.
+
+## Problem
+
+The most specialized people spent their time copying data: from paper forms and files into Excel, and from one spreadsheet to another. Field technicians opened a shared spreadsheet and searched for their own name to find out when they would work.
+
+The software in this category didn't help. Configuring it usually requires the vendor's consultancy, and its interfaces are dated and hard to use.
 
 </En>
 
 <Pt>
 
-GreenData Pro é uma plataforma multi-tenant de monitoramento ambiental: coleta em campo offline, cadeia de custódia regulatória e um cadastro curado de unidades, construído em torno de normas brasileiras como CONAMA e CETESB. [O PROBLEMA, EM UMA FRASE.] Sou o único designer, da arquitetura do produto às telas. [RESULTADO — UM NÚMERO MENSURÁVEL.]
+## Contexto
+
+Empresas de consultoria ambiental monitoram dados ambientais para os seus clientes, seguindo a regulação brasileira. Especialistas planejam o trabalho e consolidam os resultados, técnicos de campo coletam os dados no local, e tudo precisa continuar rastreável até chegar ao órgão regulador.
+
+## Problema
+
+As pessoas mais especializadas gastavam o tempo copiando dados: de formulários em papel e de arquivos para o Excel, e de uma planilha para outra. O técnico de campo abria uma planilha compartilhada e procurava o próprio nome para saber quando ia trabalhar.
+
+Os softwares da categoria não ajudavam. Configurá-los costuma exigir a consultoria do fornecedor, e as telas são antigas e difíceis de usar.
 
 </Pt>

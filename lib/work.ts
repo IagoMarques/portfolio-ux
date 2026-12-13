@@ -4,21 +4,41 @@ import { compileMDX } from 'next-mdx-remote/rsc';
 import type { ReactElement } from 'react';
 import { En, Pt } from '@/components/LangText';
 
+// Texto bilíngue: uma string igual nos dois idiomas, ou { en, pt }
+export type Bi = string | { en: string; pt: string };
+
+export type Outcome = { value?: Bi; label: Bi };
+export type Decision = { title: Bi; chose: Bi; rejected: Bi; why: Bi };
+export type CaseImage = { src?: string; caption?: Bi };
+
 export type ProjectMeta = {
   slug: string;
-  title: string;
-  discipline: string;
+  title: Bi;
+  summary?: Bi; // uma frase: o que o produto é
+  domain: Bi;
+  role: Bi;
+  team?: Bi;
+  timeline?: Bi;
+  client: Bi; // descrito pelo setor quando o cliente é confidencial
   year: string;
-  client: string;
-  services: string;
   color: string;
   initial?: string;
   order: number;
   cover?: string;
-  images?: string[];
-  caseStudyUrl?: string;
+  outcomes?: Outcome[];
+  decisions?: Decision[];
+  images?: CaseImage[];
+  reflection?: Bi;
+  confidential?: boolean; // mostra o aviso de telas reconstruídas
+  pdf?: string;
   next?: string;
 };
+
+// Versão em inglês de um texto bilíngue (para metadados e textos alternativos)
+export function en(v?: Bi): string {
+  if (v == null) return '';
+  return typeof v === 'string' ? v : v.en;
+}
 
 const DIR = path.join(process.cwd(), 'content', 'work');
 
@@ -55,5 +75,5 @@ export async function getProject(slug: string) {
 }
 
 export function initialOf(p: ProjectMeta) {
-  return p.initial ?? p.title.replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toUpperCase() ?? '?';
+  return p.initial ?? en(p.title).replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toUpperCase() ?? '?';
 }

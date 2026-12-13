@@ -1,0 +1,116 @@
+---
+title:
+  en: Municipal Expense Workflows
+  pt: Fluxos de Despesa Municipal
+summary:
+  en: "A configurable workflow platform for the approval processes behind municipal spending."
+  pt: "Uma plataforma de fluxos configuráveis para os processos de aprovação por trás da despesa municipal."
+domain:
+  en: Public sector workflows
+  pt: Fluxos do setor público
+role:
+  en: Sole product designer
+  pt: Product designer único
+team: "[EQUIPE]"
+timeline: "[PERÍODO]"
+client:
+  en: "Confidential · Brazilian municipal government software"
+  pt: "Confidencial · software para prefeituras brasileiras"
+year: "[ANO]"
+color: "#9DB8FF"
+initial: M
+order: 4
+confidential: true
+cover: ""
+outcomes:
+  - label:
+      en: "Every type of municipal expense mapped, each with a default flow ready to use."
+      pt: "Todos os tipos de despesa municipal mapeados, cada um com um fluxo padrão pronto para usar."
+  - label:
+      en: "Flows edited on a visual canvas of connected steps, instead of text-heavy legacy screens."
+      pt: "Fluxos editados num canvas visual de etapas conectadas, no lugar das telas cheias de texto dos sistemas legados."
+  - label:
+      en: "Access follows the role, so turnover after an election doesn't break processes in progress."
+      pt: "O acesso segue o cargo, então a troca de pessoas depois de uma eleição não quebra os processos em andamento."
+decisions:
+  - title:
+      en: "Bind the flow to the role, not to the person"
+      pt: "Ligar o fluxo ao cargo, e não à pessoa"
+    chose:
+      en: "Each step is assigned to a department (anyone in it can act) or to a specific role, such as the mayor."
+      pt: "Cada etapa é atribuída a um setor (qualquer pessoa dele pode agir) ou a um cargo específico, como o prefeito."
+    rejected:
+      en: "Assigning steps to named people."
+      pt: "Atribuir as etapas a pessoas nomeadas."
+    why:
+      en: "People change positions with every election. A flow tied to people would need rebuilding each term; a flow tied to roles keeps running."
+      pt: "As pessoas mudam de cargo a cada eleição. Um fluxo ligado a pessoas precisaria ser refeito a cada mandato; um fluxo ligado a cargos continua funcionando."
+  - title:
+      en: "Identity belongs to the person, authority belongs to the role"
+      pt: "A conta é da pessoa, a autoridade é do cargo"
+    chose:
+      en: "Accounts stay with the person, while access profiles come from their current role. When someone changes role, they keep the account but lose the previous role's access."
+      pt: "A conta fica com a pessoa, e o perfil de acesso vem do cargo atual. Quando alguém troca de cargo, mantém a conta mas perde o acesso do cargo anterior."
+    rejected:
+      en: "Letting people carry the permissions of a former role."
+      pt: "Deixar a pessoa levar as permissões de um cargo anterior."
+    why:
+      en: "This is public money. Even on a retroactive process, a person acts through their current profile, so the system always records who did what, and with which authority."
+      pt: "É dinheiro público. Mesmo num processo retroativo, a pessoa age pelo perfil atual, então o sistema sempre registra quem fez o quê e com qual autoridade."
+  - title:
+      en: "Default flows, configurable per municipality"
+      pt: "Fluxos padrão, configuráveis por município"
+    chose:
+      en: "A catalog of every municipal expense type, each with a default flow that a municipality can change, rebuild or extend with new expense types."
+      pt: "Um catálogo com todos os tipos de despesa municipal, cada um com um fluxo padrão que o município pode alterar, remontar ou ampliar com tipos novos."
+    rejected:
+      en: "A single fixed flow per expense type for every municipality."
+      pt: "Um único fluxo fixo por tipo de despesa para todos os municípios."
+    why:
+      en: "Every municipality has different departments, different relationships and different steps for the same type of expense."
+      pt: "Cada município tem órgãos diferentes, relações diferentes e etapas diferentes para o mesmo tipo de despesa."
+images:
+  - caption:
+      en: "[Flow builder canvas, reconstructed with fictional data.]"
+      pt: "[Canvas do construtor de fluxos, reconstruído com dados fictícios.]"
+  - caption:
+      en: "[Diagram: departments, roles and people, and how people move between roles. Decisions 01 and 02.]"
+      pt: "[Diagrama: órgãos, cargos e pessoas, e como as pessoas passam pelos cargos. Decisões 01 e 02.]"
+  - caption:
+      en: "[Assigning a step to a department or to a specific role. Decision 01.]"
+      pt: "[Atribuindo uma etapa a um setor ou a um cargo específico. Decisão 01.]"
+  - caption:
+      en: "[Expense type catalog with its default flow. Decision 03.]"
+      pt: "[Catálogo de tipos de despesa com o fluxo padrão. Decisão 03.]"
+reflection:
+  en: "[WHAT YOU WOULD DO NEXT.]"
+  pt: "[O QUE VOCÊ FARIA A SEGUIR.]"
+---
+
+<En>
+
+## Context
+
+In Brazilian municipalities, every expense goes through an approval process. A request gathers its documents, moves between departments and needs sign-off from specific officials. Each municipality organizes this differently: different departments, different relationships, different steps for the same type of expense.
+
+## Problem
+
+The structure doesn't stay still. After each election, people move between positions, but processes already in progress can't stop or lose their history.
+
+And the systems used for this are hard to adapt. Their configuration is text-heavy and hard to use, built in the style of old Java enterprise software.
+
+</En>
+
+<Pt>
+
+## Contexto
+
+Nos municípios brasileiros, toda despesa passa por um processo de aprovação. Uma requisição reúne os documentos, passa por vários setores e precisa da assinatura de autoridades específicas. Cada município organiza isso de um jeito: órgãos diferentes, relações diferentes, etapas diferentes para o mesmo tipo de despesa.
+
+## Problema
+
+A estrutura não fica parada. A cada eleição, as pessoas mudam de cargo, mas os processos em andamento não podem parar nem perder o histórico.
+
+E os sistemas usados para isso são difíceis de adaptar. A configuração é cheia de texto e difícil de usar, no estilo dos softwares corporativos antigos em Java.
+
+</Pt>

@@ -4,9 +4,10 @@ import Media from '@/components/Media';
 import WorkCard from '@/components/WorkCard';
 import CopyEmail from '@/components/CopyEmail';
 import BottomRow from '@/components/BottomRow';
+import { L } from '@/components/L';
 import { site } from '@/lib/site';
-import { getProject, getSlugs } from '@/lib/work';
-import { T } from '@/lib/i18n';
+import { en, getProject, getSlugs, type Bi } from '@/lib/work';
+import { T, type DictKey } from '@/lib/i18n';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -19,60 +20,144 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProject(slug);
-  return project ? { title: project.meta.title } : {};
+  return project ? { title: en(project.meta.title), description: en(project.meta.summary) } : {};
 }
+
+const pad = (n: number) => String(n).padStart(2, '0');
 
 export default async function CasePage({ params }: Params) {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) notFound();
   const { meta, content, next } = project;
-  const images = meta.images?.length ? meta.images : ['', '', '', ''];
+
+  const images = meta.images?.length ? meta.images : [{}, {}, {}, {}];
+  const [lead, ...rest] = images;
+  const facts: [DictKey, Bi | undefined][] = [
+    ['role', meta.role],
+    ['team', meta.team],
+    ['timeline', meta.timeline],
+    ['domain', meta.domain],
+    ['client', meta.client],
+    ['year', meta.year],
+  ];
 
   return (
     <>
+      {/* 1. Cabeçalho: nome, o que é, e as informações do projeto */}
       <section className="case-head" aria-label="Project overview">
-        <h1 className="case-title">{meta.title}</h1>
+        <h1 className="case-title"><L v={meta.title} /></h1>
         <div className="case-intro">
-          <div className="case-body">{content}</div>
+          {meta.summary && <p className="case-summary"><L v={meta.summary} /></p>}
           <dl className="facts">
-            <div>
-              <dt><T k="year" /></dt>
-              <dd>{meta.year}</dd>
-            </div>
-            <div>
-              <dt><T k="client" /></dt>
-              <dd>{meta.client}</dd>
-            </div>
-            <div>
-              <dt><T k="services" /></dt>
-              <dd>{meta.services}</dd>
-            </div>
+            {facts
+              .filter(([, v]) => v)
+              .map(([k, v]) => (
+                <div key={k}>
+                  <dt><T k={k} /></dt>
+                  <dd><L v={v} /></dd>
+                </div>
+              ))}
           </dl>
+          {meta.confidential && <p className="case-note"><T k="confidential" /></p>}
         </div>
       </section>
 
-      <section className="case-media" aria-label="The work">
-        {images.map((src, i) => (
-          <Media
-            key={i}
-            src={src}
-            alt={`${meta.title} — image ${i + 1}`}
-            label={`[Case · imagem ${i + 1} · 1354 × ${i === 0 ? 699 : 759}]`}
-            ratio={i === 0 ? '1354 / 699' : '1354 / 759'}
-            sizes="(max-width: 1440px) 100vw, 1354px"
-            priority={i === 0}
-          />
-        ))}
+      {/* 2. Resultados: número + legenda, ou um resultado concreto em texto */}
+      {meta.outcomes?.length ? (
+        <section className="case-outcomes" aria-label="Outcomes">
+          <h2 className="case-label"><T k="outcomes" /></h2>
+          <ul>
+            {meta.outcomes.map((o, i) => (
+              <li key={i} className={o.value ? 'has-value' : ''}>
+                {o.value ? (
+                  <span className="outcome-value"><L v={o.value} /></span>
+                ) : (
+                  <span className="outcome-index">{pad(i + 1)}</span>
+                )}
+                <span className="outcome-label"><L v={o.label} /></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {/* 3. Imagem principal */}
+      <figure className="case-figure case-lead">
+        <Media
+          src={lead.src}
+          alt={`${en(meta.title)} — ${en(lead.caption) || 'overview'}`}
+          label="[Imagem principal · 1354 × 699]"
+          ratio="1354 / 699"
+          sizes="(max-width: 1440px) 100vw, 1354px"
+          priority
+        />
+        {lead.caption && <figcaption><L v={lead.caption} /></figcaption>}
+      </figure>
+
+      {/* 4. Contexto e Problema (texto do .mdx, com ## para cada seção) */}
+      <section className="case-story" aria-label="Context">
+        {content}
       </section>
 
-      <section className="case-more" aria-label="More details">
-        <p className="case-more-title"><T k="moreDetails" /></p>
-        <a className="btn-solid" href={meta.caseStudyUrl || '#'}>
-          <T k="readCase" />
-        </a>
-      </section>
+      {/* 5. Decisões-chave */}
+      {meta.decisions?.length ? (
+        <section className="case-decisions" aria-label="Key decisions">
+          <h2 className="case-label"><T k="keyDecisions" /></h2>
+          <ol>
+            {meta.decisions.map((d, i) => (
+              <li key={i} className="decision">
+                <span className="decision-index">{pad(i + 1)}</span>
+                <div className="decision-body">
+                  <h3 className="decision-title"><L v={d.title} /></h3>
+                  <dl>
+                    <div><dt><T k="chose" /></dt><dd><L v={d.chose} /></dd></div>
+                    <div><dt><T k="rejected" /></dt><dd><L v={d.rejected} /></dd></div>
+                    <div><dt><T k="why" /></dt><dd><L v={d.why} /></dd></div>
+                  </dl>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
 
+      {/* 6. Telas com legenda: cada uma mostra uma decisão */}
+      {rest.length > 0 && (
+        <section className="case-media" aria-label="The work">
+          {rest.map((img, i) => (
+            <figure key={i} className="case-figure">
+              <Media
+                src={img.src}
+                alt={`${en(meta.title)} — ${en(img.caption) || `image ${i + 2}`}`}
+                label={`[Tela ${i + 2} · 1354 × 759]`}
+                ratio="1354 / 759"
+                sizes="(max-width: 1440px) 100vw, 1354px"
+              />
+              {img.caption && <figcaption><L v={img.caption} /></figcaption>}
+            </figure>
+          ))}
+        </section>
+      )}
+
+      {/* 7. O que eu faria a seguir */}
+      {(meta.reflection || meta.pdf) && (
+        <section className="case-reflection" aria-label="Reflection">
+          {meta.reflection && (
+            <>
+              <h2 className="case-label"><T k="reflection" /></h2>
+              <p><L v={meta.reflection} /></p>
+            </>
+          )}
+          {meta.pdf && (
+            <a className="btn-solid" href={meta.pdf} download>
+              <T k="downloadPdf" />
+            </a>
+          )}
+        </section>
+      )}
+
+      {/* 8. Próximo projeto e rodapé */}
       {next && (
         <section className="case-next" aria-label="Next project">
           <h2 className="case-h2"><T k="nextProject" /></h2>

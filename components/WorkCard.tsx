@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Media from './Media';
-import { initialOf, type ProjectMeta } from '@/lib/work';
+import { L } from './L';
+import { en, initialOf, type ProjectMeta } from '@/lib/work';
 
 type Props = {
   project: ProjectMeta;
@@ -13,12 +14,13 @@ const SIZES = { large: '(max-width: 900px) 100vw, 914px', small: '(max-width: 90
 
 export default function WorkCard({ project, size, className = '' }: Props) {
   const variant = size === 'large' ? 'card-large' : 'card-small';
+  const highlight = project.outcomes?.[0];
   return (
     <Link href={`/work/${project.slug}`} className={`card ${variant} ${className}`}>
       <Media
         src={project.cover}
-        alt={`${project.title} — cover`}
-        label={`[Capa · ${project.title} · ${RATIO[size].replace(' / ', ' × ')}]`}
+        alt={`${en(project.title)} — cover`}
+        label={`[Capa · ${en(project.title)} · ${RATIO[size].replace(' / ', ' × ')}]`}
         ratio={RATIO[size]}
         radius={size === 'large' ? 22 : 16}
         sizes={SIZES[size]}
@@ -29,10 +31,22 @@ export default function WorkCard({ project, size, className = '' }: Props) {
         </span>
         <div className="card-text">
           <div className="card-line">
-            <span className="card-title">{project.title}</span>
+            <span className="card-title"><L v={project.title} /></span>
             <span className="card-year">({project.year})</span>
           </div>
-          <span className="card-discipline">{project.discipline}</span>
+          <span className="card-discipline">
+            <L v={project.domain} /> · <L v={project.role} />
+          </span>
+          {highlight && (
+            <span className="card-outcome">
+              {highlight.value && (
+                <>
+                  <strong><L v={highlight.value} /></strong>{' '}
+                </>
+              )}
+              <L v={highlight.label} />
+            </span>
+          )}
         </div>
       </div>
     </Link>
