@@ -17,7 +17,8 @@ export type CaseImage = { src?: string; caption?: Bi };
 export type ProjectMeta = {
   slug: string;
   title: Bi;
-  summary?: Bi; // uma frase: o que o produto é
+  summary?: Bi; // uma frase: problema e solução
+  tags?: Bi[]; // escopo e restrições em etiquetas (plataformas, idiomas, norma)
   domain: Bi;
   role: Bi;
   team?: Bi;

@@ -358,6 +358,10 @@ body { overflow-x: clip; }
 .card-large .card-outcome { font-size: 16px; line-height: 22px; }
 
 
+/* Etiquetas de escopo no cabeçalho do case */
+.case-tags { list-style: none; margin: -8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.case-tags li { border: 1px solid #3a3a3a; border-radius: 999px; padding: 6px 12px; font-size: 13px; line-height: 16px; color: var(--muted); }
+
 /* Mapa do sistema (imagem principal do case) */
 .sysmap { padding: 120px var(--m) 0; }
 .sysmap-flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: none; }

@@ -52,6 +52,11 @@ export default async function CasePage({ params }: Params) {
         <h1 className="case-title"><L v={meta.title} /></h1>
         <div className="case-intro">
           {meta.summary && <p className="case-summary"><L v={meta.summary} /></p>}
+          {meta.tags?.length ? (
+            <ul className="case-tags" aria-label="Escopo">
+              {meta.tags.map((t, i) => <li key={i}><L v={t} /></li>)}
+            </ul>
+          ) : null}
           <dl className="facts">
             {facts
               .filter(([, v]) => v)

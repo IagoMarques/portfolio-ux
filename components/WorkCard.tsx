@@ -37,7 +37,13 @@ export default function WorkCard({ project, size, className = '' }: Props) {
           <span className="card-discipline">
             <L v={project.domain} /> · <L v={project.role} />
           </span>
-          {highlight && (
+          {project.tags?.length ? (
+            <span className="card-outcome">
+              {project.tags.map((t, i) => (
+                <span key={i}>{i > 0 && ' · '}<L v={t} /></span>
+              ))}
+            </span>
+          ) : highlight && (
             <span className="card-outcome">
               {highlight.title ? (
                 <L v={highlight.title} />
