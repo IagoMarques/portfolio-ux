@@ -47,7 +47,40 @@ export default async function CasePage({ params }: Params) {
 
   return (
     <>
-      {/* 1. Cabeçalho: nome, o que é, e as informações do projeto */}
+      {/* 1. Cabeçalho */}
+      {meta.problem ? (
+        <>
+          <section className="ch" aria-label="Project overview">
+            {meta.eyebrow && <p className="ch-eyebrow"><L v={meta.eyebrow} /></p>}
+            <h1 className="ch-title"><L v={meta.title} /></h1>
+            {meta.summary && <p className="ch-lede"><L v={meta.summary} /></p>}
+            <div className="ch-ps">
+              <div><h2 className="case-label"><T k="problem" /></h2><p><L v={meta.problem} /></p></div>
+              <div><h2 className="case-label"><T k="solution" /></h2><p><L v={meta.solution} /></p></div>
+            </div>
+            <dl className="ch-facts">
+              {([['role', meta.role], ['timeline', meta.timeline], ['platforms', meta.platforms], ['scope', meta.scope]] as [DictKey, Bi | undefined][])
+                .filter(([, v]) => v)
+                .map(([k, v]) => (
+                  <div key={k}><dt><T k={k} /></dt><dd><L v={v} /></dd></div>
+                ))}
+            </dl>
+            {meta.metrics?.length ? (
+              <ul className="ch-metrics">
+                {meta.metrics.map((m, i) => (
+                  <li key={i}><span className="ch-metric-value">{m.value}</span><span className="ch-metric-label"><L v={m.label} /></span></li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+          {meta.cover && (
+            <figure className="case-figure ch-hero">
+              <Media src={meta.cover} alt={`${en(meta.title)} — overview`} label="" ratio="914 / 665" radius={22} sizes="(max-width: 1440px) 100vw, 1354px" priority />
+              {meta.note && <figcaption><L v={meta.note} /></figcaption>}
+            </figure>
+          )}
+        </>
+      ) : (
       <section className="case-head" aria-label="Project overview">
         <h1 className="case-title"><L v={meta.title} /></h1>
         <div className="case-intro">
@@ -70,6 +103,8 @@ export default async function CasePage({ params }: Params) {
           {meta.confidential && <p className="case-note"><T k="confidential" /></p>}
         </div>
       </section>
+
+      )}
 
       {/* 2. Resultados: número + legenda, ou um resultado concreto em texto */}
       {meta.outcomes?.length ? (

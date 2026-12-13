@@ -18,6 +18,13 @@ export type ProjectMeta = {
   slug: string;
   title: Bi;
   summary?: Bi; // uma frase: problema e solução
+  eyebrow?: Bi; // rótulo acima do título: domínio · restrição
+  problem?: Bi;
+  solution?: Bi;
+  platforms?: Bi;
+  scope?: Bi;
+  metrics?: { value: string; label: Bi }[]; // fatos de escala conferíveis nas telas
+  note?: Bi; // nota de sigilo própria do case
   tags?: Bi[]; // escopo e restrições em etiquetas (plataformas, idiomas, norma)
   domain: Bi;
   role: Bi;

@@ -358,6 +358,29 @@ body { overflow-x: clip; }
 .card-large .card-outcome { font-size: 16px; line-height: 22px; }
 
 
+/* Cabeçalho do case (padrão das referências: rótulo, título, frase, problema/solução, ficha, números, imagem) */
+.ch { padding: max(150px, calc(200 * var(--u))) var(--m) 0; }
+.ch-eyebrow { margin: 0 0 20px; font-size: 13px; line-height: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: #67FF54; }
+.ch-title { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: min(11.25vw, 162px); line-height: 0.9136; }
+.ch-lede { margin: 40px 0 0; max-width: 980px; font-size: clamp(22px, calc(32 * var(--u)), 32px); line-height: 1.3; font-weight: 400; }
+.ch-ps { margin-top: 64px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.ch-ps > div { border-top: 1px solid #333; padding-top: 20px; }
+.ch-ps .case-label { margin-bottom: 12px; }
+.ch-ps p { margin: 0; font-size: 18px; line-height: 1.5; font-weight: 400; color: var(--muted); }
+.ch-facts { margin: 48px 0 0; display: grid; grid-template-columns: 1fr 1fr 1.3fr 2fr; gap: 32px; border-top: 1px solid #333; padding-top: 20px; }
+.ch-facts dt { font-size: 13px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.ch-facts dd { margin: 8px 0 0; font-size: 16px; line-height: 22px; }
+.ch-metrics { list-style: none; margin: 72px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.ch-metrics li { display: flex; flex-direction: column; gap: 8px; }
+.ch-metric-value { font-family: var(--display); font-size: clamp(64px, calc(120 * var(--u)), 120px); line-height: 0.9; }
+.ch-metric-label { font-size: 15px; line-height: 20px; color: var(--muted); max-width: 220px; }
+.ch-hero { padding: 72px var(--m) 0; }
+@media (max-width: 900px) {
+  .ch-ps { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ch-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ch-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
+}
+
 /* Etiquetas de escopo no cabeçalho do case */
 .case-tags { list-style: none; margin: -8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .case-tags li { border: 1px solid #3a3a3a; border-radius: 999px; padding: 6px 12px; font-size: 13px; line-height: 16px; color: var(--muted); }
