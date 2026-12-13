@@ -13,6 +13,7 @@ export type MapItem = { title: Bi; detail?: Bi };
 export type SystemMap = { flow: MapItem[]; base?: MapItem[]; caption?: Bi };
 export type Decision = { title: Bi; chose: Bi; rejected: Bi; why: Bi };
 export type CaseImage = { src?: string; caption?: Bi };
+export type CaseBlock = { step?: Bi; title: Bi; how: Bi; image?: CaseImage; result: Bi };
 
 export type ProjectMeta = {
   slug: string;
@@ -25,6 +26,8 @@ export type ProjectMeta = {
   scope?: Bi;
   metrics?: { value: string; label: Bi }[]; // fatos de escala conferíveis nas telas
   note?: Bi; // nota de sigilo própria do case
+  process?: MapItem[]; // "Como funciona": as etapas do caminho do dado
+  blocks?: CaseBlock[]; // cada bloco: ganho, como o design resolveu, tela, resultado
   tags?: Bi[]; // escopo e restrições em etiquetas (plataformas, idiomas, norma)
   domain: Bi;
   role: Bi;

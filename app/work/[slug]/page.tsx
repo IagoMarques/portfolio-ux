@@ -48,16 +48,18 @@ export default async function CasePage({ params }: Params) {
   return (
     <>
       {/* 1. Cabeçalho */}
-      {meta.problem ? (
+      {meta.eyebrow ? (
         <>
           <section className="ch" aria-label="Project overview">
             {meta.eyebrow && <p className="ch-eyebrow"><L v={meta.eyebrow} /></p>}
             <h1 className="ch-title"><L v={meta.title} /></h1>
             {meta.summary && <p className="ch-lede"><L v={meta.summary} /></p>}
-            <div className="ch-ps">
-              <div><h2 className="case-label"><T k="problem" /></h2><p><L v={meta.problem} /></p></div>
-              <div><h2 className="case-label"><T k="solution" /></h2><p><L v={meta.solution} /></p></div>
-            </div>
+            {meta.problem && (
+              <div className="ch-ps">
+                <div><h2 className="case-label"><T k="problem" /></h2><p><L v={meta.problem} /></p></div>
+                <div><h2 className="case-label"><T k="solution" /></h2><p><L v={meta.solution} /></p></div>
+              </div>
+            )}
             <dl className="ch-facts">
               {([['role', meta.role], ['timeline', meta.timeline], ['platforms', meta.platforms], ['scope', meta.scope]] as [DictKey, Bi | undefined][])
                 .filter(([, v]) => v)
@@ -106,6 +108,47 @@ export default async function CasePage({ params }: Params) {
 
       )}
 
+      {meta.blocks?.length ? (
+        <>
+          {meta.process?.length ? (
+            <section className="cp" aria-label="How it works">
+              <h2 className="case-label"><T k="howItWorks" /></h2>
+              <ol className="cp-steps">
+                {meta.process.map((p, i) => (
+                  <li key={i}>
+                    <span className="cp-index">{pad(i + 1)}</span>
+                    <span className="cp-title"><L v={p.title} /></span>
+                    {p.detail && <span className="cp-detail"><L v={p.detail} /></span>}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : null}
+          {meta.blocks.map((b, i) => (
+            <section key={i} className="cb" aria-label={en(b.title)}>
+              <div className="cb-text">
+                {b.step && <p className="cb-step">{pad(i + 1)} · <L v={b.step} /></p>}
+                <h2 className="cb-title"><L v={b.title} /></h2>
+                <p className="cb-how"><L v={b.how} /></p>
+              </div>
+              {b.image && (
+                <figure className="case-figure cb-figure">
+                  <Media
+                    src={b.image.src}
+                    alt={`${en(meta.title)} — ${en(b.image.caption) || en(b.title)}`}
+                    label="[Tela · 1354 × 759]"
+                    ratio="1354 / 759"
+                    sizes="(max-width: 1440px) 100vw, 1354px"
+                  />
+                  {b.image.caption && <figcaption><L v={b.image.caption} /></figcaption>}
+                </figure>
+              )}
+              <p className="cb-result"><span className="case-label"><T k="result" /></span><L v={b.result} /></p>
+            </section>
+          ))}
+        </>
+      ) : (
+        <>
       {/* 2. Resultados: número + legenda, ou um resultado concreto em texto */}
       {meta.outcomes?.length ? (
         <section className="case-outcomes" aria-label="Outcomes">
@@ -186,6 +229,9 @@ export default async function CasePage({ params }: Params) {
             </figure>
           ))}
         </section>
+      )}
+
+        </>
       )}
 
       {/* 7. O que eu faria a seguir */}

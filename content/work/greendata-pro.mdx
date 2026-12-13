@@ -1,101 +1,57 @@
 ---
 # Texto em português aprovado primeiro; a versão em inglês vem depois.
-# Campos em texto simples aparecem iguais nos dois idiomas até a tradução.
 title: GreenData Pro
-eyebrow: "Monitoramento ambiental · Regulado (CONAMA, CETESB, ABNT)"
-problem: "A informação passava por papel, planilhas e ferramentas antigas, caras de configurar. Cada cópia feita à mão era uma chance de erro."
-solution: "Uma plataforma única, que a própria empresa configura sem consultoria, em que cada etapa confere a anterior."
+eyebrow: "Monitoramento ambiental"
+summary: "Especialistas passavam o dia copiando informação do papel para planilhas, em vez de fazer o trabalho para o qual foram contratados. Desenhei uma plataforma em que o dado é registrado uma vez só, no campo, e chega pronto a quem precisa dele."
+role: "Product designer único"
+timeline: "2024 até hoje"
 platforms: "Desktop, celular e tablet, com uso offline"
 scope: "Pesquisa com especialistas, arquitetura do produto, fluxos, design system e protótipos"
-metrics:
-  - value: "8"
-    label: "módulos ligados pelo mesmo dado"
-  - value: "13"
-    label: "matrizes ambientais na biblioteca de campos"
-  - value: "3"
-    label: "tipos de usuário, cada um com o seu fluxo"
-  - value: "3"
-    label: "idiomas: português, inglês e espanhol"
 note: "Telas do protótipo de design, com dados de exemplo e nomes reais trocados por fictícios."
-summary: "Especialistas passavam o dia copiando informação do papel para planilhas, em vez de fazer o trabalho para o qual foram contratados. Desenhei uma plataforma em que o dado é registrado uma vez só, no campo, e chega pronto a quem precisa dele."
+domain: "Monitoramento ambiental"
+client: "Empresa brasileira de tecnologia ambiental"
+year: "2024"
 tags:
   - "Regulado: CONAMA, CETESB, ABNT"
   - "Desktop, celular e tablet"
   - "Offline em campo"
   - "PT · EN · ES"
-role: "Product designer único"
-team: "Em contato direto com a diretoria e com um especialista técnico com mais de 20 anos no setor"
-timeline: "2024 até hoje"
-domain: "Monitoramento ambiental"
-client: "Empresa brasileira de tecnologia ambiental"
-year: "2024"
 color: "#67FF54"
 initial: G
 order: 1
 confidential: true
 cover: /work/greendata-pro/capa.jpg
-outcomes:
-  - title: "Uma plataforma para o ciclo inteiro"
-    label: "O mesmo sistema cobre o projeto, o planejamento, a coleta e a sondagem em campo, a cadeia de custódia, o laboratório, a conformidade legal e os relatórios. Antes, isso estava espalhado em papel, planilhas e ferramentas separadas."
-  - title: "O cliente configura sem consultoria"
-    label: "Formulários, modelos de relatório, legislações e regras de coleta são montados pela própria empresa, sem que o sistema perca a consistência."
-  - title: "Cada perfil tem o seu fluxo"
-    label: "O escritório planeja e acompanha ao vivo. O técnico trabalha offline no celular ou no tablet, com a própria agenda. O laboratório recebe, confere, analisa e valida. Tudo em português, inglês e espanhol."
-systemMap:
-  flow:
-    - title: Projetos
-      detail: "Áreas, pontos e fontes de contaminação, com georreferência"
-    - title: Planejamento
-      detail: "Recorrência e calendário"
-    - title: Coleta e sondagem
-      detail: "Perfil litológico, instalação de poço e teste de estabilização, no app offline"
-    - title: Cadeia de custódia
-      detail: "Assinada em campo"
-    - title: Recebimento
-      detail: "Por ponto, container, cadeia ou amostra, com conferência de frascos"
-    - title: Laboratório
-      detail: "Análise, reanálise, equipamentos e calibração"
-    - title: Conformidade legal
-      detail: "Resultado cruzado com a legislação do projeto"
-    - title: Relatórios
-      detail: "Modelos analíticos e gráficos"
-  base:
-    - title: Cadastros normativos
-      detail: "Legislações, parâmetros, unidades e materiais"
-    - title: Importação de dados
-      detail: "Validação linha a linha antes de entrar no sistema"
-    - title: Permissões
-      detail: "Usuários, perfis por módulo e terceirizados"
-  caption: "Mapa do sistema: os módulos ligados pelo mesmo dado, sobre uma base comum."
-decisions:
-  - title: "Um registro só, conferido em cada passagem"
-    chose: "Um único registro que atravessa o ciclo inteiro, com status próprio em cada etapa: solicitado, em coleta, aguardando finalização, recebido, analisado, validado."
-    rejected: "Módulos independentes que trocam dados por importação e exportação, como as planilhas faziam."
-    why: "O erro entra na cópia. Com um registro só, cada etapa confere a anterior: o escritório valida os pontos criados em campo, o laboratório confere frasco por frasco o que chegou, e a conformidade confere o resultado contra a lei vinculada ao projeto."
-  - title: "O cliente configura, a norma trava"
-    chose: "Construtores (de formulários, de relatórios, de planejamento) montados sobre uma base comum. Essa base é um cadastro único de unidades, definido na implantação de cada empresa a partir da norma, mais uma biblioteca de campos organizada por matriz e tema. Todo campo, parâmetro e legislação aponta para esse mesmo cadastro."
-    rejected: "Unidade digitada livremente em cada campo ou formulário."
-    why: "As unidades são definidas por norma (CONAMA, CETESB, ABNT), não por preferência. Um campo vindo da biblioteca já traz o tipo e a unidade do cadastro. Assim, o que o cliente cria continua comparável com a legislação, e o sistema avisa quando uma unidade não bate em vez de dar um falso \"conforme\"."
-  - title: "A regra nasce no escritório, o campo executa"
-    chose: "Fluxos separados por perfil. O analista decide no planejamento o que é obrigatório, por exemplo o teste de estabilização do poço com a tolerância de cada parâmetro. O app de campo aplica essa regra, pede a confirmação da calibração antes de começar e só deixa finalizar quando tudo está completo."
-    rejected: "Uma interface única para todos e o julgamento feito em campo."
-    why: "Quem tem o contexto da norma e o histórico do ponto é o analista. O técnico precisa de um critério objetivo, de uma agenda própria e de um app que funcione sem sinal, não de uma planilha feita para quem planeja."
-images:
-  - src: /work/greendata-pro/tela-1-construtor.jpg
-    caption: "Construtor de formulários. O cliente monta o formulário arrastando campos da biblioteca por matriz, que já vêm com tipo e unidade. (Decisão 02)"
-  - src: /work/greendata-pro/tela-2-estabilizacao.jpg
-    caption: "Teste de estabilização no tablet. O técnico registra as medições ao lado do último teste do mesmo poço, para comparar na hora. A tolerância de cada parâmetro vem do planejamento feito no escritório. (Decisão 03)"
-  - src: /work/greendata-pro/tela-3-frascos.jpg
-    caption: "Conferência de frascos. O laboratório confere cada frasco recebido contra o que foi coletado, com progresso e pendências. (Decisão 01)"
-  - src: /work/greendata-pro/tela-4-conformidade.jpg
-    caption: "Análise de conformidade. Cada resultado é cruzado com a legislação do projeto: em conformidade, limite excedido, unidade divergente ou sem correspondência. (Decisões 01 e 02)"
-reflection: "O mais difícil num sistema desse tamanho não foi desenhar cada módulo. Foi decidir o que todos eles teriam em comum: o mesmo dado, as mesmas unidades, a mesma regra. A amplitude só funciona porque a base é rígida. Quando o dado vira laudo, flexibilidade sem limite vira risco."
+
+process:
+  - title: Planejar
+    detail: "O escritório monta o plano: projeto, cliente, pontos, equipe e regras de cada coleta."
+  - title: Ir a campo
+    detail: "Cada agente recebe as atividades no próprio aparelho e registra tudo ali, mesmo sem sinal."
+  - title: Validar
+    detail: "O escritório confere o que veio do campo e recebe os resultados do laboratório já organizados."
+
+blocks:
+  - step: Planejar
+    title: "A equipe inteira sabe onde estar, sem planilha."
+    how: "O planejamento feito no escritório vira a agenda no celular ou no tablet de cada agente, com as atividades do dia e as regras de cada ponto."
+    image:
+      src: /work/greendata-pro/tela-agenda-tablet.jpg
+      caption: "Agenda do agente no tablet: o calendário do mês e as coletas do dia, com o que já foi baixado para usar offline."
+    result: "Ninguém redistribui tarefas à mão nem procura o próprio nome numa planilha."
+  - step: Ir a campo
+    title: "O dado é registrado uma vez só, onde ele nasce."
+    how: "O agente preenche tudo no próprio aparelho, mesmo sem sinal, guiado pelas regras que o escritório definiu, como a tolerância de cada parâmetro no teste de estabilização."
+    image:
+      src: /work/greendata-pro/tela-2-estabilizacao.jpg
+      caption: "Teste de estabilização no tablet: as medições de agora ao lado do último teste do mesmo poço."
+    result: "Acabou a redigitação do papel para a planilha."
+  - step: Validar
+    title: "O especialista volta a analisar, em vez de copiar."
+    how: "O escritório acompanha a coleta ao vivo e valida o que veio do campo. Os resultados do laboratório entram já organizados e são cruzados com a legislação do projeto."
+    image:
+      src: /work/greendata-pro/tela-4-conformidade.jpg
+      caption: "Análise de conformidade: cada resultado aparece como em conformidade, limite excedido, unidade divergente ou sem correspondência."
+    result: "Trabalhar com o dado não exige ser especialista em Excel, só na própria área."
+
+reflection: "Uma empresa que cresce sem organizar o próprio dado não ganha mais: só acumula trabalho. O que aprendi aqui é que rastreabilidade não pode depender de processos a mais. Ela tem que vir do próprio jeito de trabalhar."
 ---
-
-## Contexto e problema
-
-Empresas de consultoria ambiental coletam água, solo e ar em campo, enviam as amostras ao laboratório e comparam os resultados com limites definidos em lei. Cada etapa produz o dado que a próxima precisa usar.
-
-O produto nasceu de conversas com empresas que operam no Brasil e de referências de operações no exterior. Reunimos as dores de dois grupos: quem não tinha sistema nenhum e quem estava preso a ferramentas legadas, caras de configurar e difíceis de usar. Nos dois casos, o especialista perdia horas copiando formulários de papel para planilhas e de um arquivo para outro. O técnico de campo procurava o próprio nome numa planilha para saber quando ia trabalhar. E cada cópia era uma chance de erro num dado que termina num laudo para o órgão ambiental.
-
-O desafio era centralizar tudo sem engessar a operação: dar autonomia ao cliente e manter o dado válido do começo ao fim.

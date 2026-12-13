@@ -381,6 +381,31 @@ body { overflow-x: clip; }
   .ch-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
 }
 
+/* Como funciona: as etapas do caminho do dado */
+.cp { padding: 160px var(--m) 0; }
+.cp-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cp-steps li { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid #2e2e2e; border-radius: 16px; background: #0b0b0b; }
+.cp-steps li:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translate(50%, -50%); color: #67FF54; font-size: 18px; z-index: 1; }
+.cp-index { font-size: 13px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.6); }
+.cp-title { font-size: clamp(22px, calc(28 * var(--u)), 28px); line-height: 1.2; font-weight: 500; }
+.cp-detail { font-size: 15px; line-height: 22px; font-weight: 400; color: var(--muted); }
+
+/* Blocos: ganho como título, como o design resolveu, a tela, o resultado */
+.cb { padding: 160px var(--m) 0; }
+.cb-text { max-width: 900px; }
+.cb-step { margin: 0 0 16px; font-size: 13px; line-height: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: #67FF54; }
+.cb-title { margin: 0; font-size: clamp(32px, calc(56 * var(--u)), 56px); line-height: 1.08; font-weight: 500; letter-spacing: -0.01em; }
+.cb-how { margin: 24px 0 0; font-size: clamp(18px, calc(22 * var(--u)), 22px); line-height: 1.45; font-weight: 400; color: var(--muted); }
+.cb-figure { margin-top: 48px; }
+.cb-result { margin: 32px 0 0; display: flex; gap: 24px; align-items: baseline; border-top: 1px solid #333; padding-top: 20px; font-size: clamp(18px, calc(22 * var(--u)), 22px); line-height: 1.4; font-weight: 500; }
+.cb-result .case-label { margin: 0; flex: 0 0 auto; }
+@media (max-width: 900px) {
+  .cp, .cb { padding-top: 104px; }
+  .cp-steps { grid-template-columns: minmax(0, 1fr); }
+  .cp-steps li:not(:last-child)::after { right: 50%; top: auto; bottom: -14px; transform: translate(50%, 50%) rotate(90deg); }
+  .cb-result { flex-direction: column; gap: 8px; }
+}
+
 /* Etiquetas de escopo no cabeçalho do case */
 .case-tags { list-style: none; margin: -8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .case-tags li { border: 1px solid #3a3a3a; border-radius: 999px; padding: 6px 12px; font-size: 13px; line-height: 16px; color: var(--muted); }
