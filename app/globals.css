@@ -407,6 +407,9 @@ body { overflow-x: clip; }
 }
 
 /* Também neste projeto: frentes complementares, uma linha cada */
+.ci { padding: 160px var(--m) 0; }
+.ci ul { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; }
+.ci li { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #333; padding: 20px 0; }
 .cx { padding: 160px var(--m) 0; }
 .cx ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; }
 .cx li { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #333; padding: 20px 0; }

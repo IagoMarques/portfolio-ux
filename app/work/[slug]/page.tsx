@@ -146,6 +146,24 @@ export default async function CasePage({ params }: Params) {
               <p className="cb-result"><span className="case-label"><T k="result" /></span><L v={b.result} /></p>
             </section>
           ))}
+          {meta.impact ? (
+            <section className="ci" aria-label={en(meta.impact.title)}>
+              <div className="cb-text">
+                <h2 className="cb-title"><L v={meta.impact.title} /></h2>
+                <p className="cb-how"><L v={meta.impact.text} /></p>
+              </div>
+              {meta.impact.points?.length ? (
+                <ul>
+                  {meta.impact.points.map((x, i) => (
+                    <li key={i}>
+                      <span className="cx-title"><L v={x.title} /></span>
+                      {x.detail && <span className="cx-detail"><L v={x.detail} /></span>}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ) : null}
           {meta.extras?.length ? (
             <section className="cx" aria-label="Also in this project">
               <h2 className="case-label"><T k="alsoInProject" /></h2>
