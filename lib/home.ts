@@ -2,6 +2,9 @@ import type { Bi } from './work';
 
 // Seções da home depois dos trabalhos. Texto em português aprovado primeiro; o inglês vem depois.
 
+// Escondida até o texto ser revisto
+export const showHowIWork = false;
+
 export const howIWork: { title: Bi; text: Bi }[] = [
   { title: 'Ir à fonte', text: 'Converso com quem vive o problema antes de desenhar qualquer tela.' },
   { title: 'Mapear o processo inteiro', text: 'Desenho o fluxo do começo ao fim, para que cada tela seja uma etapa dele, e não uma tela solta.' },

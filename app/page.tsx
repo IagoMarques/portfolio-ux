@@ -8,7 +8,7 @@ import { getProjects } from '@/lib/work';
 import { T } from '@/lib/i18n';
 import { L } from '@/components/L';
 import Link from 'next/link';
-import { howIWork, howIWorkClose, experience } from '@/lib/home';
+import { howIWork, howIWorkClose, experience, showHowIWork } from '@/lib/home';
 
 export default async function Home() {
   const [p1, p2, p3, p4] = await getProjects();
@@ -29,6 +29,7 @@ export default async function Home() {
         {p4 && <WorkCard project={p4} size="large" className="push-left" />}
       </section>
 
+      {showHowIWork && (
       <section id="how" className="how" aria-label="How I work">
         <h2 className="display how-title"><T k="howIWork" /></h2>
         <ol className="how-list">
@@ -42,6 +43,7 @@ export default async function Home() {
         </ol>
         <p className="how-close"><L v={howIWorkClose} /></p>
       </section>
+      )}
 
       <section id="experience" className="exp" aria-label="Experience">
         <h2 className="display exp-title"><T k="experience" /></h2>
