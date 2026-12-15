@@ -565,3 +565,12 @@ a.exp-row:hover .exp-arrow { transform: translateX(6px); color: #67FF54; }
   .exp-what { grid-column: 1; grid-row: 3; font-size: 16px; }
   .exp-arrow { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 }
+
+/* Títulos do fim do case na mesma fonte de display da home */
+.case-h2, .case-lets { font-family: var(--display); font-weight: 400; }
+
+/* Celular: no topo ficam só o nome e o EN/PT */
+@media (max-width: 760px) {
+  .topbar-nav { display: none; }
+  .topbar-inner { grid-template-columns: 1fr auto; }
+}

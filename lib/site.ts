@@ -16,10 +16,10 @@ export const site = {
   ],
   // Faixa de imagens da seção de contato (caminhos em /public). Vazio = placeholder.
   strip: [
-    { src: '', w: 384, h: 435, top: 40 },
-    { src: '', w: 468, h: 331, top: 0 },
-    { src: '', w: 435, h: 435, top: 88 },
-    { src: '', w: 337, h: 505, top: 24 },
+    { src: '/strip/strip-1.jpg', w: 384, h: 435, top: 40 },
+    { src: '/strip/strip-2.jpg', w: 468, h: 331, top: 0 },
+    { src: '/strip/strip-3.jpg', w: 435, h: 435, top: 88 },
+    { src: '/strip/strip-4.jpg', w: 337, h: 505, top: 24 },
   ],
   description:
     'Iago Marques — Senior Product Designer for critical operational systems. Based in Fortaleza, Brazil.',

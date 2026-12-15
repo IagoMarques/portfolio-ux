@@ -3,7 +3,9 @@ import { site } from '@/lib/site';
 
 // Faixa full-bleed de imagens que rola sozinha (duplicada para o loop ficar contínuo)
 export default function ContactStrip() {
-  const items = [...site.strip, ...site.strip];
+  const shown = site.strip.filter((img) => img.src);
+  if (!shown.length) return null;
+  const items = [...shown, ...shown];
   return (
     <div className="strip-wrap" aria-hidden="true">
       <div className="strip">
@@ -13,11 +15,7 @@ export default function ContactStrip() {
             className="strip-item"
             style={{ '--w': img.w, '--h': img.h, '--t': img.top } as React.CSSProperties}
           >
-            {img.src ? (
-              <Image src={img.src} alt="" fill sizes="480px" style={{ objectFit: 'cover' }} />
-            ) : (
-              <span className="media-label">[Trabalho {(i % site.strip.length) + 1}]</span>
-            )}
+            <Image src={img.src} alt="" fill sizes="480px" style={{ objectFit: 'cover' }} />
           </div>
         ))}
       </div>
