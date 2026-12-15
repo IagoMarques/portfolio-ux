@@ -521,3 +521,47 @@ body { overflow-x: clip; }
   .socials { justify-content: center; }
   .bottom-center, .bottom-right { text-align: center; }
 }
+
+/* ---------- Como eu trabalho ---------- */
+.how, .exp { padding: max(120px, calc(240 * var(--u))) var(--m) 0; scroll-margin-top: 40px; }
+.how-title, .exp-title { margin: 0 0 64px; }
+.how-list { list-style: none; margin: 0; padding: 0; }
+.how-list li {
+  display: grid; grid-template-columns: 80px minmax(0, 5fr) minmax(0, 6fr); gap: 32px;
+  align-items: baseline; border-top: 1px solid #333; padding: 28px 0;
+}
+.how-list li:last-child { border-bottom: 1px solid #333; }
+.how-num { font-size: 13px; line-height: 16px; letter-spacing: 0.1em; color: #67FF54; }
+.how-step { font-size: clamp(22px, calc(32 * var(--u)), 32px); line-height: 1.15; font-weight: 500; }
+.how-text { font-size: 18px; line-height: 1.5; color: var(--muted); }
+.how-close {
+  margin: 56px 0 0 calc(112px); max-width: 900px;
+  font-size: clamp(22px, calc(32 * var(--u)), 32px); line-height: 1.3; font-weight: 500;
+}
+
+/* ---------- Experiência ---------- */
+.exp-list { list-style: none; margin: 0; padding: 0; }
+.exp-list li { border-top: 1px solid #333; }
+.exp-list li:last-child { border-bottom: 1px solid #333; }
+.exp-row {
+  display: grid; grid-template-columns: 160px minmax(0, 4fr) minmax(0, 6fr) 24px; gap: 32px;
+  align-items: baseline; padding: 28px 0; color: var(--fg);
+}
+a.exp-row:hover { color: var(--fg); }
+a.exp-row:hover .exp-arrow { transform: translateX(6px); color: #67FF54; }
+.exp-period { font-size: 16px; line-height: 22px; color: var(--muted); }
+.exp-where { font-size: clamp(20px, calc(24 * var(--u)), 24px); line-height: 1.25; font-weight: 500; }
+.exp-what { font-size: 18px; line-height: 1.5; color: var(--muted); }
+.exp-arrow { font-size: 20px; transition: transform 200ms ease, color 200ms ease; }
+
+@media (max-width: 760px) {
+  .how-title, .exp-title { margin-bottom: 40px; }
+  .how-list li { grid-template-columns: 44px minmax(0, 1fr); gap: 8px 12px; padding: 22px 0; }
+  .how-text { grid-column: 2; font-size: 16px; }
+  .how-close { margin: 40px 0 0; }
+  .exp-row { grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 12px; padding: 22px 0; }
+  .exp-period { grid-column: 1; grid-row: 1; }
+  .exp-where { grid-column: 1; grid-row: 2; }
+  .exp-what { grid-column: 1; grid-row: 3; font-size: 16px; }
+  .exp-arrow { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+}
