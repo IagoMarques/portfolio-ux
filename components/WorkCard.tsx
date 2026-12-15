@@ -32,7 +32,7 @@ export default function WorkCard({ project, size, className = '' }: Props) {
         <div className="card-text">
           <div className="card-line">
             <span className="card-title"><L v={project.title} /></span>
-            <span className="card-year">({project.year})</span>
+            {project.year ? <span className="card-year">({project.year})</span> : null}
           </div>
           <span className="card-discipline">
             <L v={project.domain} /> · <L v={project.role} />
