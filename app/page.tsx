@@ -1,7 +1,6 @@
 import Hero from '@/components/Hero';
 import WorkCard from '@/components/WorkCard';
 import CopyEmail from '@/components/CopyEmail';
-import ContactStrip from '@/components/ContactStrip';
 import BottomRow from '@/components/BottomRow';
 import { site } from '@/lib/site';
 import { getProjects } from '@/lib/work';
@@ -66,7 +65,6 @@ export default async function Home() {
         <h2 className="display contact-title"><T k="getInTouch" /></h2>
         <p className="reach"><T k="reachMe" /></p>
         <CopyEmail email={site.email} variant="large" />
-        <ContactStrip />
         <BottomRow />
       </section>
     </>
