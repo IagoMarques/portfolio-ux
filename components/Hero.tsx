@@ -260,8 +260,8 @@ export default function Hero({ accent }: Props) {
   return (
     <section ref={sectionRef} className="hero" aria-label="Intro">
       <h1 ref={titleRef} className="display hero-title">
-        <span className="hero-line">{headline[0]}</span>
-        <span className="hero-line">{headline[1]}</span>
+        <span className="hero-line">{headline[0].split(' ').map((w, j) => <span key={j} className="hero-word">{w} </span>)}</span>
+        <span className="hero-line">{headline[1].split(' ').map((w, j) => <span key={j} className="hero-word">{w} </span>)}</span>
       </h1>
       <canvas
         ref={canvasRef}
