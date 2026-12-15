@@ -574,3 +574,14 @@ a.exp-row:hover .exp-arrow { transform: translateX(6px); color: #67FF54; }
   .topbar-nav { display: none; }
   .topbar-inner { grid-template-columns: 1fr auto; }
 }
+
+/* Celular: imagens de borda a borda (sem o quadro escuro com margem) */
+@media (max-width: 760px) {
+  .case-figure .media, .card .media {
+    width: calc(100% + 2 * var(--m));
+    margin-left: calc(-1 * var(--m));
+    border-radius: 0 !important;
+  }
+  /* telas dos blocos: amplia até a tela tocar a borda, cortando a moldura escura */
+  .cb-figure .media img { transform: scale(1.17); }
+}
