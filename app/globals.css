@@ -599,3 +599,11 @@ a.exp-row:hover .exp-arrow { transform: translateX(6px); color: #67FF54; }
   .hero-canvas { top: 57%; height: 43%; }
   .hero-meta { font-size: 14px; line-height: 1.25; }
 }
+
+/* Hero: linhas centralizadas mesmo quando passam da largura do container (telas acima de 1440px) */
+.hero-title { display: flex; flex-direction: column; align-items: center; }
+.hero-title .hero-line { margin: 0; }
+@media (max-width: 760px) { .hero-title { align-items: flex-start; } }
+
+/* Primeiro trabalho em destaque no centro */
+.push-center { align-self: center; }

@@ -18,7 +18,7 @@ export default async function Home() {
 
       <section id="work" className="work" aria-label="Featured work">
         <h2 className="display work-title"><T k="featuredWork" /></h2>
-        {p1 && <WorkCard project={p1} size="large" className="push-right" />}
+        {p1 && <WorkCard project={p1} size="large" className="push-center" />}
         {(p2 || p3) && (
           <div className="work-pair">
             {p2 && <WorkCard project={p2} size="small" />}

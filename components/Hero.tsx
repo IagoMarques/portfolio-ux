@@ -64,8 +64,9 @@ export default function Hero({ accent }: Props) {
       const lines = Array.from(title.querySelectorAll<HTMLElement>('.hero-line'));
       const current = parseFloat(title.style.getPropertyValue('--fit')) || 1;
       const natural = Math.max(...lines.map((l) => l.getBoundingClientRect().width)) / current;
-      const margin = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--m')) || 20;
-      const available = document.documentElement.clientWidth - margin * 2;
+      // Celular: o título ocupa a coluna entre as margens. Desktop: a janela menos 40px de cada lado.
+      const mobile = window.matchMedia('(max-width: 760px)').matches;
+      const available = mobile ? title.clientWidth : document.documentElement.clientWidth - 80;
       title.style.setProperty('--fit', String(natural > 0 ? Math.min(1, available / natural) : 1));
     };
     fit();

@@ -93,16 +93,23 @@ export const dict = {
 export type DictKey = keyof (typeof dict)['en'];
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: DictKey) => string };
-const LangContext = createContext<Ctx>({ lang: 'en', setLang: () => {}, t: (k) => dict.en[k] });
+const LangContext = createContext<Ctx>({ lang: 'pt', setLang: () => {}, t: (k) => dict.pt[k] });
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
   // Começa em inglês (igual ao HTML do servidor) e aplica a preferência salva depois de montar
-  const [lang, setLangState] = useState<Lang>('en');
+  const [lang, setLangState] = useState<Lang>('pt');
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === 'en' || saved === 'pt') setLangState(saved);
+      if (saved === 'en' || saved === 'pt') {
+        setLangState(saved);
+      } else {
+        // Sem escolha salva: segue o idioma do aparelho; português quando não for nem pt nem en
+        const prefs = navigator.languages?.length ? navigator.languages : [navigator.language];
+        const first = prefs.map((l) => l.toLowerCase()).find((l) => l.startsWith('pt') || l.startsWith('en'));
+        setLangState(first?.startsWith('en') ? 'en' : 'pt');
+      }
     } catch {
       /* storage indisponível */
     }
